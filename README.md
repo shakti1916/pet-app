@@ -1,97 +1,94 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
-# Getting Started
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+@react-navigation/native
+ @react-navigation/bottom-tabs
 
-## Step 1: Start Metro
+Used for navigation and implementing bottom tab navigation.
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+Reason:
+Provides a smooth and widely adopted navigation solution in React Native applications. Bottom tabs help organize the app into clear sections:
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+Pets
 
-```sh
-# Using npm
-npm start
+Add Pet
 
-# OR using Yarn
-yarn start
-```
+My Pets
 
-## Step 2: Build and run your app
+Cart
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+ zustand
 
-### Android
+Used for global state management.
 
-```sh
-# Using npm
-npm run android
+Reason:
+Zustand is lightweight, simple, and scalable. It avoids boilerplate compared to Redux and is ideal for managing:
 
-# OR using Yarn
-yarn android
-```
+Pet data (usePetStore)
 
-### iOS
+Cart data (useCartStore)
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+It ensures clean separation of concerns and predictable state updates.
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+ react-hook-form
 
-```sh
-bundle install
-```
+Used for managing form state.
 
-Then, and every time you update your native dependencies, run:
+Reason:
+Provides performant and optimized form handling with minimal re-renders. Makes form validation and submission easier to manage.
 
-```sh
-bundle exec pod install
-```
+ yup
+ @hookform/resolvers
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+Used for schema-based form validation.
 
-```sh
-# Using npm
-npm run ios
+Reason:
+Yup allows defining validation rules in a structured schema format.
+The resolver connects Yup with react-hook-form to automatically validate:
 
-# OR using Yarn
-yarn ios
-```
+Required fields
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+Correct data types
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+Custom validation messages
 
-## Step 3: Modify your app
+ react-native-image-picker
 
-Now that you have successfully run the app, let's make changes!
+Used to upload images from camera or gallery.
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+Reason:
+Provides native-level access to:
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+Camera
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+Image gallery
 
-## Congratulations! :tada:
+It allows previewing the selected image before submission.
 
-You've successfully run and modified your React Native App. :partying_face:
+ axios
 
-### Now what?
+Used for making API requests.
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+Reason:
+Simplifies HTTP requests (GET & POST).
+Provides better error handling and cleaner syntax compared to fetch.
 
-# Troubleshooting
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+The endpoint:
 
-# Learn More
+https://reqres.in/api/users
 
-To learn more about React Native, take a look at the following resources:
+was originally used to simulate submitting pet details via a POST request.
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+However, during development, the API occasionally returned errors due to Cloudflare protection and request blocking, especially when testing from Postman or automated tools.
+
+To ensure smooth demonstration of:
+
+POST request handling
+
+Loading state management
+
+Success and error handling
+
+Integration without backend dependency
+
+A dummy/mock API service was used instead.
